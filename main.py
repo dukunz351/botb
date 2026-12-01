@@ -122,7 +122,7 @@ def on_batch(state, batch):
     by_weight = (state.hello["caps"]["max_weight_bps"] * state.equity) // 10000
     room = slots - len(state.positions)
     cash = state.cash
-    min_notional = state.hello["fees"]["min_notional_quote_units"]
+    min_notional = int(state.hello["fees"]["min_notional_quote_units"])
     cap = state.hello["caps"]["max_orders_per_bar"]
 
     for sym in entries:
